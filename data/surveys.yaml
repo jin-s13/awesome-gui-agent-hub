@@ -1,5 +1,5 @@
 schema_version: awesome-hub.surveys.v1
-generated_at: '2026-12-02T19:45:15Z'
+generated_at: '2026-12-03T23:18:36Z'
 topics:
 - id: method
   label: method
@@ -7,7 +7,7 @@ topics:
   description: GUI agent models, planning, grounding, action prediction, training,
     or reasoning methods
   description_zh: ''
-  paper_count: 285
+  paper_count: 287
   top_tags:
   - AI
   - CL
@@ -21,10 +21,10 @@ topics:
     citation_impact: 0.0
     citation_velocity: 0.0
     graph_prestige: 0.0
-    methodology_quality: 56.8
+    methodology_quality: 56.7
     recency: 99.6
     reproducibility: 39.4
-    topical_relevance: 38.3
+    topical_relevance: 38.2
   top_papers:
   - id: macagentbench-benchmarking-ai-agents-on-real-world-macos-de-2026
     title: 'MacAgentBench: Benchmarking AI Agents on Real-World macOS Desktop'
@@ -72,99 +72,106 @@ topics:
     score: 70.4
     url: https://arxiv.org/abs/2606.06322v1
   related_work_outline:
-  - 'Mainstream direction: building and benchmarking GUI agents on realistic desktop,
-    web, and dynamic interfaces, with fine-grained scoring that separates task success
-    from sub-goal completion and information cost.'
-  - 'Shared research pattern: use environment interaction, screenshots or trajectories,
-    and task-specific evaluation to improve visual grounding, planning, and action
-    execution through training or harness optimization.'
-  - 'Key differences: some works keep backbones frozen and modify harness or observation
-    policy, others use weak supervision or verifiable online RL, and others target
-    video keyframes, drag interactions, or uncertainty calibration.'
-  - 'Trend evolution: within the 2024-2026 frontier, work is shifting from static
-    desktop benchmarks toward dynamic screen, video-guided, drag-based, and cross-interface
-    settings, while adding self-improvement and online RL.'
-  - 'Open questions: observation control, cross-platform transfer, separating backbone
-    gains from harness/system gains, and extending uncertainty evidence to multi-step
-    trajectories remain unresolved.'
+  - 'Mainstream direction: building more realistic and finer-grained GUI-agent benchmarks
+    and training loops, spanning desktop, drag, dynamic short-video, and video-guided
+    tasks, combined with online RL, weak supervision, and execution-harness optimization
+    to improve task completion and grounding.'
+  - 'Shared research pattern: mapping visual or interface observations to executable
+    actions, then comparing frozen or lightly updated vision-language backbones with
+    verifiable or fine-grained metrics.'
+  - 'Key differences: supervision and update strategies differ among online RL with
+    synthesized tasks, weakly supervised visual grounding, and frozen-backbone harness
+    optimization; evaluation also splits between single-step grounding and multi-step
+    task completion, as well as static desktop and dynamic interfaces.'
+  - 'Trend evolution: the available evidence is concentrated in the current frontier,
+    expanding from desktop task completion toward drag interactions, dynamic screens,
+    video-guided tasks, and uncertainty calibration, with rising emphasis on data
+    efficiency, verifiability, and transfer.'
+  - 'Open questions: how to close gaps in observation control, cross-model and cross-interface
+    uncertainty transfer, and isolation of gains originating from model capability
+    versus harness or task priors.'
   related_work_outline_zh:
-  - 主流方向：在真实桌面、网页与动态界面上构建并评测 GUI 智能体，采用细粒度评分区分任务成功、子目标完成与信息成本。
-  - 研究共性：利用环境交互、截图/轨迹和任务特定评测改进视觉定位、规划与动作执行，常通过训练或执行框架优化实现。
-  - 关键差异：部分工作冻结骨干并优化执行框架/观察策略，部分使用弱监督或可验证在线 RL 训练，部分聚焦视频关键帧、拖拽交互或不确定性等专门接口。
-  - 趋势演进：在 2024–2026 前沿窗口内，工作正从静态桌面基准转向动态屏幕、视频引导、拖拽与跨接口场景，同时引入证据驱动自改进和在线 RL。
-  - 开放问题：观察控制、跨平台迁移、骨干模型与执行框架/系统增益的分离，以及多步轨迹不确定性仍待验证。
+  - 主流方向：构建更真实、更细粒度的GUI智能体基准与训练闭环，覆盖桌面、拖拽、动态短视频和视频引导任务，并结合在线强化学习、弱监督和执行框架优化提升完成任务与grounding能力。
+  - 研究共性：将视觉或界面观察映射为可执行动作，用可验证或细粒度指标比较冻结或轻量更新的视觉语言骨干模型。
+  - 关键差异：监督信号与更新策略不同，包括合成任务的在线强化学习、未标注截图的弱监督、以及冻结骨干仅优化外部执行框架；评测也分为单步grounding与多步任务、静态桌面与动态界面。
+  - 趋势演进：可获得的证据集中在当前前沿，从桌面任务完成扩展向拖拽操作、动态屏幕、视频引导任务和不确定性校准，并更强调数据效率、可验证性和迁移性。
+  - 开放问题：如何补足观察控制、跨模型与跨界面的不确定性迁移，以及如何分离模型能力与执行框架或任务先验带来的增益。
   literature_review:
     line_of_work_matrix:
-    - line: Realistic and dynamic GUI interaction benchmarking
-      what_it_solves: defines environments, task suites, and metrics for desktop,
-        short-video, and drag interactions to reveal capability gaps beyond Pass@1.
-      what_remains_open: evidence is limited to specific platforms and single-step
-        or narrow task types; multi-step and cross-interface generalization is unproven.
-    - line: Training and self-improvement methods for GUI agents
-      what_it_solves: reduces supervision cost and improves frozen or trained agents
-        through weak supervision, verifiable task synthesis, online RL, or harness
-        optimization.
-      what_remains_open: reported gains are tied to OSWorld/ScienceBoard or selected
-        base models; missing limitations make backbone-versus-harness contribution
-        uncertain.
-    - line: Video-guided and multimodal grounding methods
-      what_it_solves: bridges video understanding to GUI tasks by selecting task-relevant
-        keyframes and evaluating MLLM agents on interactive video-guided tasks.
-      what_remains_open: evidence spans VideoQA and a video-guided GUI benchmark;
-        transfer to broad GUI planning and dynamic observation control remains open.
-    - line: Uncertainty quantification for GUI grounding
-      what_it_solves: evaluates post-hoc UQ and conformal click regions for single-step
-        GUI grounding to support selective prediction and spatial safety.
-      what_remains_open: single-step grounding evidence does not cover multi-step
-        agent trajectories, cross-model transfer, or distribution-shift robustness.
+    - line: Task and environment representation plus training objective design
+      what_it_solves: Turning screenshots, video frames, and interface dynamics into
+        trainable visual or action representations and reward or calibration objectives.
+      what_remains_open: Which weak-supervision or reinforcement choices transfer
+        beyond reported task families remains unisolated from evaluation settings.
+    - line: Action-interface and execution-harness optimization
+      what_it_solves: Connecting model outputs to executable actions by optimizing
+        the harness, skill library, or repeated feedback without retraining the backbone.
+      what_remains_open: How much gain comes from the model versus the harness, skill
+        library, or task prior is not separately measured in most evidence.
+    - line: Dynamic and modality-specific interaction grounding
+      what_it_solves: Extending click-centric research to drag, dynamic short-video
+        platforms, and video-guided tasks with observation-cost and action-completion
+        metrics.
+      what_remains_open: Unified modeling of non-click actions and continuously changing
+        interfaces, especially observation control, is still missing.
+    - line: Evidence, ablation, and uncertainty assessment protocols
+      what_it_solves: Using fine-grained checkpoints, UQ, and verifiable task synthesis
+        to separate method contribution from dataset, baseline, metric, and implementation
+        effects.
+      what_remains_open: Most evidence is single-step or platform-specific, and cross-model
+        or cross-interface transfer plus reproducibility remain verification gaps.
     consensus:
-    - Fine-grained evaluation shows models with similar pass rates can differ substantially
-      on sub-goal completion, information efficiency, or grounding quality.
-    - Task-specific interaction data or harness optimization can improve GUI-agent
-      behavior, but current systems still fall short of human-level performance on
-      dynamic or complex real-world tasks.
-    - System factors beyond the base model, such as skill libraries, harness design,
-      keyframe selection, and evaluation scoring, materially affect reported results.
+    - Evaluation is moving beyond pass@1 toward sub-goal completion, cost-accuracy,
+      uncertainty, interaction type, and capability-level signals.
+    - Several methods adopt frozen or lightly calibrated large vision-language backbones
+      and reduce annotation or training cost through task synthesis, weak supervision,
+      or harness evolution.
+    - Current gains often depend on task priors, execution frameworks, or evaluation
+      environments, so reported improvements should be read as system-level rather
+      than model-only gains.
     disagreements:
-    - 'Optimization target differs: some works keep the backbone frozen and edit the
-      execution harness, while others fine-tune or apply online RL to the model.'
-    - 'Supervision sources differ: massive unannotated screenshots, verifiable synthesized
-      tasks, repeated-run trajectory evidence, or curated interaction datasets.'
-    - 'Evaluation settings differ: static desktop, dynamic short-video, video-guided
-      interaction, drag-based grounding, or single-step uncertainty calibration.'
+    - 'Evidence source and interaction granularity differ: static desktop or drag-style
+      ground truth, dynamic short-video interfaces, and video-derived keyframes before
+      GUI action.'
+    - 'Training signal and update strategy differ: online RL with synthesized verifiable
+      tasks, weakly supervised grounding from unannotated screenshots, and frozen-backbone
+      optimization of an external harness.'
+    - 'Evaluation target differs: single-step grounding uncertainty, end-to-end task
+      completion, drag-operation correctness, and cost-accuracy are separately optimized,
+      making direct comparison difficult.'
     open_questions:
-    - How can observation control be improved to reduce over- and under-observation
-      in dynamic interfaces without platform-specific retraining?
-    - Which gains transfer when a frozen harness or trained agent moves across OS,
-      interface, and task families?
-    - Can uncertainty quantification and drag/video-grounded interaction benchmarks
-      be extended to multi-step agent trajectories with reliable cross-model coverage?
+    - Can observation control and cost-accuracy be improved without overfitting to
+      a specific dynamic platform or short-video interaction pattern?
+    - How can uncertainty calibration transfer across model tiers and interfaces when
+      ranking transfer is weak?
+    - Can the contribution of model capability be isolated from external harness,
+      task prior, and framework effects across benchmarks?
   literature_review_zh:
     研究路线矩阵:
-    - 路线: 真实与动态 GUI 交互基准构建
-      解决的问题: 覆盖桌面、短视频和拖拽等界面，设计任务与指标以揭示 Pass@1 之外的子目标、信息效率和定位差距。
-      尚未覆盖: 证据局限于特定平台与单步/窄任务，多步和跨界面泛化尚未被验证。
-    - 路线: GUI 智能体训练与自改进方法
-      解决的问题: 通过弱监督、可验证任务合成、在线 RL 或执行框架优化，降低标注/监督成本并提升冻结或训练后的智能体。
-      尚未覆盖: 报告收益与 OSWorld/ScienceBoard 或所选骨干绑定，缺少限制说明导致模型与执行框架贡献难以分离。
-    - 路线: 视频引导与多模态定位方法
-      解决的问题: 通过任务相关关键帧选择桥接视频理解与 GUI 任务，并在交互式视频引导任务上评测 MLLM 智能体。
-      尚未覆盖: 证据集中在 VideoQA 和视频引导 GUI 基准，能否迁移到广泛 GUI 规划与动态观察控制仍待验证。
-    - 路线: GUI 定位的不确定性量化
-      解决的问题: 评估后验 UQ 与共形点击区域，为单步 GUI 定位提供选择性预测和空间安全支持。
-      尚未覆盖: 单步定位证据不能覆盖多步轨迹、跨模型迁移或分布偏移鲁棒性。
+    - 路线: 任务与环境表示及训练目标设计
+      解决的问题: 将截图、视频帧和界面动态转化为可训练的视觉或动作表示，并设计奖励或校准目标。
+      尚未覆盖: 弱监督或强化学习选择是否能迁移到已报告任务族之外，尚未与评测设置隔离验证。
+    - 路线: 动作接口与执行框架优化
+      解决的问题: 通过优化执行框架、技能库或重复运行反馈，将模型输出连接到可执行动作，而无需重训骨干。
+      尚未覆盖: 多数证据没有单独测量模型本身与执行框架、技能库或任务先验各自带来的增益。
+    - 路线: 动态与多模态交互 grounding
+      解决的问题: 将点击中心研究扩展到拖拽、动态短视频平台和视频引导任务，并以观察成本和动作完成度作为评测信号。
+      尚未覆盖: 对非点击操作和持续变化界面的统一建模，特别是观察控制能力，仍然缺失。
+    - 路线: 证据、消融与不确定性评估协议
+      解决的问题: 用细粒度检查点、不确定性量化和可验证任务合成区分方法贡献与数据集、基线、指标及实现因素。
+      尚未覆盖: 多数证据是单步或平台特定的，跨模型、跨界面迁移与可复现性仍是验证缺口。
     共识:
-    - 细粒度评测显示，类似通过率的模型在子目标完成、信息效率或定位质量上可能存在明显差异。
-    - 任务特定交互数据或执行框架优化能改善 GUI 智能体行为，但当前系统在动态或复杂真实任务上仍未达到人类水平。
-    - 基座模型之外的系统因素，如技能库、执行框架、关键帧选择和评测评分，会显著影响报告结果。
+    - 评估正从PASS@1扩展到子目标完成度、成本准确率、不确定性、交互类型和能力级别信号。
+    - 多个方法采用冻结或轻量校准的大视觉语言骨干，通过任务合成、弱监督或框架演进降低标注与训练成本。
+    - 当前增益常依赖任务先验、执行框架或评测环境，因此改进更适合被理解为系统级而非仅由模型带来。
     分歧:
-    - 优化目标不同：有的冻结基座模型并编辑执行框架，有的微调或对模型使用在线 RL。
-    - 监督来源不同：海量无标注截图、可验证合成任务、重复运行轨迹证据或人工构建的交互数据集。
-    - 评测设置不同：静态桌面、动态短视频、视频引导交互、拖拽定位或单步不确定性校准。
+    - 证据来源与交互粒度不同：静态桌面或拖拽式真值、动态短视频界面、以及从视频提取关键帧后再执行GUI任务。
+    - 训练信号与更新策略不同：合成可验证任务的在线强化学习、未标注截图的弱监督grounding、以及冻结骨干只优化外部执行框架。
+    - 评测目标不同：单步grounding不确定性、端到端任务完成、拖拽操作正确性和成本准确率各自被优化，难以直接比较。
     开放问题:
-    - 如何改善观察控制，以减少动态界面中的过度观察与观察不足，而不需针对每个平台重训？
-    - 当冻结执行框架或训练后的智能体跨操作系统、界面和任务族迁移时，哪些增益能继续保持？
-    - 能否将不确定性量化与拖拽/视频引导交互基准扩展到多步智能体轨迹，并获得跨模型可靠覆盖？
+    - 在不局限于特定动态平台或短视频交互模式的情况下，如何改善观察控制与成本准确率？
+    - 当排名迁移较弱时，不确定性校准如何跨模型层级和界面迁移？
+    - 如何在基准之间分离模型能力与外部执行框架、任务先验和框架效应带来的贡献？
   synthesis_status: llm
   generation_notes: []
 - id: benchmark
@@ -173,7 +180,7 @@ topics:
   description: GUI/web/mobile/OS automation datasets, environments, tasks, metrics,
     and benchmarks
   description_zh: ''
-  paper_count: 306
+  paper_count: 308
   top_tags:
   - AI
   - CL
@@ -187,10 +194,10 @@ topics:
     citation_impact: 0.0
     citation_velocity: 0.0
     graph_prestige: 0.0
-    methodology_quality: 57.5
+    methodology_quality: 57.4
     recency: 99.5
-    reproducibility: 39.4
-    topical_relevance: 38.8
+    reproducibility: 39.3
+    topical_relevance: 38.7
   top_papers:
   - id: macagentbench-benchmarking-ai-agents-on-real-world-macos-de-2026
     title: 'MacAgentBench: Benchmarking AI Agents on Real-World macOS Desktop'
@@ -238,100 +245,106 @@ topics:
     score: 70.6
     url: https://arxiv.org/abs/2606.25760v1
   related_work_outline:
-  - 'Mainstream direction: large-scale GUI, OS, and dynamic-interface benchmarks that
-    pair deterministic or verifiable task scoring with fine-grained sub-goal and cost-aware
-    metrics.'
-  - 'Shared research pattern: use real interaction traces, screenshots, keyframes,
-    or repeated runs to compare agents against baselines and human references, then
-    turn observed failures into model or harness improvements.'
-  - 'Key differences: static multi-app desktop workflows versus dynamic short-video
-    or video-guided interfaces; GUI-only versus combined GUI/CLI action spaces; frozen-model
-    skill/harness adaptation versus online RL or weak supervision.'
-  - 'Trend evolution: the evidence sits in the 2024-2026 frontier and clusters in
-    2026, moving from aggregate Pass@1 toward fine-grained, cost-aware, uncertainty-aware,
-    and verifiable-task-driven evaluation.'
-  - 'Open questions: whether proxy metrics align with downstream utility, whether
-    benchmark conclusions transfer across OS/platform/model tiers, and how single-step
-    grounding findings generalize to multi-step policies.'
+  - 'Mainstream direction: platform-specific GUI/web/OS automation benchmarks and
+    agents are being built for real macOS desktop, dynamic short-video, and video-guided
+    tasks, with fine-grained scoring beyond raw success rate.'
+  - 'Shared research pattern: studies pair an environment/task suite with richer metrics
+    and compare agent configurations, often improving frozen models through external
+    skill libraries, harness edits, weak supervision, or verifiable task synthesis.'
+  - 'Key differences: task interfaces range from multi-app desktop workflows to dynamic
+    video feeds, video-guided interactions, and single-step GUI grounding; adaptation
+    evidence ranges from visual skills to harness optimization, weak supervision,
+    and uncertainty calibration.'
+  - 'Trend evolution: the available 2024-2026 frontier, concentrated in 2026, moves
+    from static single-interface GUI tasks toward multi-app, dynamic, and video-guided
+    settings, and from aggregate scores toward capability-aware, cost-aware, and uncertainty-aware
+    evaluation.'
+  - 'Open questions: cross-platform and cross-model transfer, alignment between proxy
+    metrics and user decisions, distribution shift in generated or weakly labeled
+    tasks, and incomplete code, dataset, and limitation reporting.'
   related_work_outline_zh:
-  - 主流方向：构建真实桌面、GUI/CLI、短视频与视频引导交互基准，并引入细粒度评分、成本感知与不确定性指标。
-  - 研究共性：使用真实交互、截图、关键帧或重复运行比较代理，再把失败模式用于模型或执行框架改进。
-  - 关键差异：静态多应用桌面流程与动态短视频/视频引导界面不同；仅GUI与GUI+CLI不同；冻结模型技能/执行框架改进与在线RL或弱监督扩展不同。
-  - 趋势演进：证据处于2024-2026前沿，可见顶会证据集中在2026年，从总体Pass@1转向细粒度、成本与不确定性评估。
-  - 开放问题：代理指标是否匹配下游效用，跨OS/平台/模型层级结论是否稳定，单步定位发现如何泛化到多步策略。
+  - 主流方向：围绕真实 macOS 桌面、动态短视频平台和视频引导 GUI/Web/OS 自动化任务构建平台化基准与评测，评分从单一成功率走向细粒度能力指标。
+  - 研究共性：将任务/环境与更细指标配对，比较代理配置；多通过外部技能库、harness 修改、弱监督或可验证任务合成提升冻结模型。
+  - 关键差异：任务界面覆盖多应用桌面、动态视频、视频引导交互与单步 GUI 定位；适应证据涉及视觉技能、harness 优化、弱监督/RL 和不确定性校准。
+  - 趋势演进：证据集中在 2024-2026 前沿中的 2026，方向从较静态单界面 GUI 走向多应用、动态和视频引导场景，并迈向能力、成本效率与不确定性感知评测。
+  - 开放问题：跨平台和跨模型迁移、代理指标与真实用户决策的对齐、生成/弱标注任务的分布偏移，以及代码、数据集与局限报告的完整性问题。
   literature_review:
     line_of_work_matrix:
-    - line: Real-world desktop and OS automation task suites
-      what_it_solves: Make multi-application GUI/CLI workflows comparable through
-        deterministic scoring, fine-grained checkpoints, and capability annotations
-        (e.g., MacAgentBench).
-      what_remains_open: Visible evidence does not report cross-OS or cross-platform
-        transfer, so benchmark portability remains a verification gap.
-    - line: Dynamic and domain-specific interface benchmarks
-      what_it_solves: Stress-test agents under changing content, observation-cost
-        tradeoffs, video-guided tasks, and short-video interactions (e.g., LivingScreen).
-      what_remains_open: The studied domains are narrow and some limitation fields
-        are empty, leaving generalization to other dynamic interfaces unresolved.
-    - line: Metric and stress-test design for grounding and uncertainty
-      what_it_solves: Probe sub-goal completion, cost-accuracy, and post-hoc uncertainty
-        calibration beyond aggregate accuracy (e.g., Argus).
-      what_remains_open: Single-step grounding evidence may not transfer to multi-step
-        trajectories, and calibration degrades under shifted interfaces.
-    - line: Training, skill, and harness improvements evaluated on benchmark suites
-      what_it_solves: Improve frozen or open backbones through skill libraries, harness
-        evolution, verifiable-task online RL, or weak supervision.
-      what_remains_open: Gains are often benchmark-specific, with uneven reproducibility
-        and limitation evidence and incomplete cross-suite transfer.
+    - line: Realistic GUI/web/OS environment and task suite construction
+      what_it_solves: Creates shared tasks across desktop, browser, and video-guided
+        settings to compare computer-use agents on realistic interactions.
+      what_remains_open: Coverage remains limited to selected platforms and task types,
+        so generalization to other dynamic interfaces and multi-step workflows is
+        unclear.
+    - line: Fine-grained metric and stress-test design
+      what_it_solves: Uses sub-goal scoring, cost-accuracy, deterministic checks,
+        and uncertainty/conformal diagnostics to expose differences hidden by pass
+        rate.
+      what_remains_open: Proxy metrics are not yet tied to downstream user decisions;
+        uncertainty transfer weakens under model, interface, and calibration-test
+        shifts.
+    - line: External skill, harness, and weak-supervision adaptation
+      what_it_solves: Improves frozen or data-limited GUI agents by adding multimodal
+        skills, optimizing execution harnesses, or learning visual grounding from
+        unannotated screenshots.
+      what_remains_open: Transfer stability across benchmarks, OS platforms, backbone
+        model classes, and task distributions is only partly demonstrated.
+    - line: Verifiable task synthesis and cross-benchmark transfer evaluation
+      what_it_solves: Generates verifiable interaction tasks for online RL and tests
+        whether optimized agents or harnesses transfer to new environments.
+      what_remains_open: Generated task representativeness, reproducibility artifacts,
+        and benchmark conclusions across implementations and compute budgets remain
+        uncertain.
     consensus:
-    - Evaluation is shifting from aggregate success scores toward fine-grained step,
-      sub-goal, completion, and information-cost metrics.
-    - Current agents still lag behind human-level performance on real-world or dynamic
-      interfaces, with visual grounding and observation control as recurring failure
-      modes.
-    - Benchmark-driven improvement methods use task verification, skill retrieval,
-      harness changes, or data scaling while treating evaluation results as central
-      evidence.
+    - The field is converging on fine-grained, capability-aware evaluation instead
+      of relying only on a single success rate.
+    - Realistic or platform-specific environments are used to reveal gaps in observation
+      control, sub-goal completion, and workflow state verification.
+    - Frozen-model improvement through external procedures, such as skills, harness
+      changes, or weak supervision, is a recurring strategy when retraining is limited.
     disagreements:
-    - 'They evaluate different interaction settings: static multi-app desktop workflows,
-      combined GUI/CLI operations, dynamic short-video feeds, video-guided tasks,
-      and single-step grounding.'
-    - 'Improvement strategies differ: frozen-model skill/harness adaptation, verifiable-task
-      online RL, weakly supervised visual grounding, versus post-hoc uncertainty calibration.'
-    - 'Deployment assumptions differ: some assume on-demand skill loading and repeatable
-      runs; others assume dynamic observation control and unseen interfaces.'
+    - 'Evaluation targets differ: full multi-app desktop workflows, dynamic short-video
+      browsing, video-guided interaction, and single-step GUI grounding.'
+    - 'Supervision and representation differ: multimodal visual skill artifacts, textual
+      skill baselines, screenshot-based weak supervision, harness edits, and verifiable
+      RL-generated tasks.'
+    - 'Scoring objectives differ: pass rate and sub-goal recall, cost-accuracy information
+      efficiency, training speed and optimal performance, and uncertainty ranking
+      with conformal spatial coverage.'
     open_questions:
-    - Do fine-grained proxy metrics align with downstream user decisions across desktop,
-      web, and dynamic video interfaces?
-    - Which benchmark claims remain stable across platforms, model tiers, interfaces,
-      and compute budgets when code/data limitations are missing?
-    - How can single-step grounding or uncertainty findings be generalized to multi-step
-      trajectories without re-evaluation?
+    - How stable are benchmark conclusions when agents move across OS platforms, browser
+      interfaces, open and closed models, and distribution-shifted evaluation splits?
+    - Do fine-grained proxy metrics such as sub-goal completion, cost-accuracy, and
+      uncertainty ranking align with the downstream decisions users actually care
+      about?
+    - To what extent do generated, weakly labeled, or platform-specific tasks remain
+      representative of real human task distributions and deployment settings?
   literature_review_zh:
     研究路线矩阵:
-    - 路线: 真实桌面与OS自动化任务套件
-      解决的问题: 通过确定性评分、细粒度检查点与能力注释，使多应用GUI/CLI流程可比（如MacAgentBench）。
-      尚未覆盖: 可见证据未报告跨OS或跨平台迁移，基准可移植性仍是验证缺口。
-    - 路线: 动态与领域特定界面基准
-      解决的问题: 在变化内容、观察成本、视频引导任务与短视频交互中检验代理（如LivingScreen）。
-      尚未覆盖: 研究领域较窄，部分局限性字段为空，泛化到其他动态界面类型尚无证据。
-    - 路线: 针对定位与不确定性的指标和压力测试
-      解决的问题: 在总体精度之外检验子目标完成、成本精度与后验不确定性校准（如Argus）。
-      尚未覆盖: 单步定位证据未必迁移到多步轨迹，接口偏移下校准性能会下降。
-    - 路线: 基于基准套件评估的训练、技能与执行框架改进
-      解决的问题: 通过技能库、执行框架演进、可验证任务在线RL或弱监督提升代理。
-      尚未覆盖: 增益常与特定基准绑定，复现与局限性证据不均，跨套件迁移不完整。
+    - 路线: 真实 GUI/Web/OS 环境与任务套件构建
+      解决的问题: 在桌面、浏览器和视频引导场景中建立共享任务，比较计算机使用代理在真实交互上的表现。
+      尚未覆盖: 覆盖受所选平台和任务类型限制，向其他动态界面和多步工作流推广尚不明确。
+    - 路线: 细粒度指标与压力测试设计
+      解决的问题: 通过子目标评分、成本-准确性、确定性检查和不确定性/共形诊断揭示单一成功率掩盖的差异。
+      尚未覆盖: 代理指标尚未与下游用户决策对齐；模型、接口和校准-测试分布偏移下不确定性迁移较弱。
+    - 路线: 外部技能、harness 与弱监督适应
+      解决的问题: 通过多模态技能、优化执行 harness，或从无标注截图学习视觉定位，改善冻结或数据受限的 GUI 代理。
+      尚未覆盖: 跨基准、OS 平台、骨干模型类别和任务分布的迁移稳定性仅部分得到证明。
+    - 路线: 可验证任务合成与跨基准迁移评测
+      解决的问题: 生成可验证交互任务用于在线 RL，并测试优化后的代理或 harness 能否迁移到新环境。
+      尚未覆盖: 生成任务的代表性、复现工件以及不同实现和算力预算下的基准结论稳定性仍不确定。
     共识:
-    - 评估正从总体成功分转向细粒度步骤、子目标、完成度与信息成本指标。
-    - 当前代理在真实或动态界面上仍低于人类水平，视觉定位与观察控制是反复出现的失败模式。
-    - 基准驱动的改进方法使用任务验证、技能检索、执行框架变化或数据扩展，并把测评结果作为核心证据。
+    - 领域正在走向细粒度、能力感知的评测，而不再只依赖单一成功率。
+    - 真实或平台化环境被用来暴露观察控制、子目标完成和工作流状态验证等差距。
+    - 在重训受限时，通过技能、harness 修改或弱监督等外部流程提升冻结模型是反复出现的策略。
     分歧:
-    - 评测交互场景不同：静态多应用桌面流程、GUI/CLI混合、动态短视频流、视频引导任务与单步定位。
-    - 改进策略不同：冻结模型技能/执行框架适配、可验证任务在线RL、弱监督视觉定位，以及后验不确定性校准。
-    - 部署假设不同：有的假设按需技能加载与可重复运行，有的假设动态观察控制和未见接口。
+    - 评测目标不同：多应用桌面工作流、动态短视频浏览、视频引导交互和单步 GUI 定位。
+    - 监督与表示不同：多模态视觉技能工件、纯文本技能基线、截图弱监督、harness 编辑和可验证 RL 生成任务。
+    - 评分目标不同：成功率与子目标召回、成本-准确性信息效率、训练速度与最优性能，以及不确定性排名与共形空间覆盖。
     开放问题:
-    - 细粒度代理指标是否匹配桌面、网页和动态视频接口中的下游用户决策？
-    - 在代码和数据限制证据缺失时，哪些基准结论能跨平台、模型层级、接口和算力预算保持稳定？
-    - 单步定位或不确定性发现如何在不重新评估的情况下推广到多步轨迹？
+    - 当代理跨 OS 平台、浏览器接口、开源与闭源模型以及分布偏移评测集时，基准结论有多稳定？
+    - 子目标完成、成本-准确性和不确定性排名等细粒度代理指标是否与用户真正关心的下游决策一致？
+    - 生成、弱标注或平台特定任务在多大程度上仍能代表真实人类任务分布和部署场景？
   synthesis_status: llm
   generation_notes: []
 - id: system
@@ -517,7 +530,7 @@ topics:
   description: Formal analysis, task abstractions, interaction theory, or reliability/safety
     framing for GUI agents
   description_zh: ''
-  paper_count: 274
+  paper_count: 276
   top_tags:
   - AI
   - CL
@@ -531,10 +544,10 @@ topics:
     citation_impact: 0.0
     citation_velocity: 0.0
     graph_prestige: 0.0
-    methodology_quality: 56.9
+    methodology_quality: 56.8
     recency: 99.7
-    reproducibility: 39.2
-    topical_relevance: 38.6
+    reproducibility: 39.1
+    topical_relevance: 38.5
   top_papers:
   - id: macagentbench-benchmarking-ai-agents-on-real-world-macos-de-2026
     title: 'MacAgentBench: Benchmarking AI Agents on Real-World macOS Desktop'
@@ -581,97 +594,111 @@ topics:
     score: 70.4
     url: https://arxiv.org/abs/2606.06322v1
   related_work_outline:
-  - 'Mainstream direction: Frontier computer-use research remains empirical, using
-    benchmarks and system scaffolds to formalize task settings rather than deriving
-    closed-form theory; short examples include MacAgentBench and LivingScreen.'
-  - 'Shared research pattern: Papers define a task suite or intervention, evaluate
-    frozen or trained VLM agents on success/pass or cost-accuracy metrics, and analyze
-    failure modes across models and frameworks.'
-  - 'Key differences: Interventions target model training via weak supervision or
-    online RL, external skill/harness memory, interaction-type coverage, or reliability
-    calibration through uncertainty quantification.'
-  - 'Trend evolution: Within the 2024-2026 frontier, evaluation is moving from click-focused
-    static tasks toward multi-app, dynamic-screen, drag-based, and reliability-oriented
-    protocols, while methods shift toward scalable verifiable data and external scaffolds.'
-  - 'Open questions: Evidence is sparse for transfer outside reported suites, trajectory-level
-    reliability, formal guarantees connecting training/scaffold assumptions to failure
-    boundaries, and reproducible artifacts.'
+  - 'Mainstream direction: GUI-agent research is shifting from single-step grounding
+    toward realistic, multi-application, GUI+CLI and dynamic-interface task abstractions
+    with fine-grained or cost-aware evaluation.'
+  - 'Shared research pattern: papers construct task suites, interaction datasets,
+    or verifiable training pipelines; evaluate frozen, fine-tuned, or RL-tuned vision-language
+    agents; and inspect sub-goal, observation, or uncertainty signals beyond aggregate
+    success.'
+  - 'Key differences: evaluation targets range from single-step grounding to multi-step
+    desktop workflows, drag interactions, and dynamic living-screen tasks; improvement
+    strategies include multimodal skills, harness optimization, synthesized online
+    RL tasks, weak supervision, and UQ calibration.'
+  - 'Trend evolution: within the 2024-2026 frontier, the topic is moving toward dynamic
+    observation, drag and GUI+CLI coverage, verifiable task synthesis, and reliability
+    framing via uncertainty quantification and evidence-driven diagnosis.'
+  - 'Open questions: whether gains transfer across applications and benchmarks; whether
+    post-hoc UQ rankings extend to multi-step trajectories under distribution shift;
+    and whether synthesized or harness-level optimizations overfit benchmark-specific
+    failure patterns.'
   related_work_outline_zh:
-  - 主流方向：前沿计算机使用研究仍以实证为主，通过新基准和系统脚手架形式化任务设定，而非给出封闭式理论。
-  - 研究共性：定义任务套件或干预，在通过率/成功率或成本-准确性指标上评估VLM代理，并比较错误模式。
-  - 关键差异：改进目标是模型训练、外部技能/harness记忆、交互类型覆盖或不确定性校准。
-  - 趋势演进：在2024-2026前沿内，评测从点击式静态任务转向多应用、动态屏幕、拖拽与可靠性协议；方法转向可验证数据和外部脚手架。
-  - 开放问题：缺少跨评测、多步可靠性、形式保证和可复现工件的证据。
+  - 主流方向：GUI智能体研究正从单步定位转向真实、多应用、GUI+CLI和动态界面的任务抽象，并引入细粒度或成本感知评测。
+  - 研究共性：论文构建任务套件、交互数据集或可验证训练流水线，评估冻结、微调或强化学习训练的视觉语言智能体，并关注子目标、观察或不确定性等信号。
+  - 关键差异：评测目标从单步定位到多步桌面工作流、拖拽交互和动态屏幕任务不等；改进策略涉及多模态技能、harness优化、任务合成在线强化学习、弱监督和UQ校准。
+  - 趋势演进：在2024-2026前沿内，研究正走向动态观察、拖拽和GUI+CLI覆盖、可验证任务合成，以及基于不确定性量化和证据驱动诊断的可靠性框架。
+  - 开放问题：能力提升是否跨应用和基准迁移；后验UQ排序是否在分布偏移下扩展到多步轨迹；合成数据或harness优化是否过拟合特定基准的失败模式。
   literature_review:
     line_of_work_matrix:
-    - line: Task formalization and capability-gap evaluation
-      what_it_solves: Defines task distributions around GUI/CLI, dynamic screens,
-        and drag interactions, exposing capability gaps such as observation control.
-      what_remains_open: Coverage is platform- or interaction-specific, and formal
-        conditions are not connected to model guarantees or trajectory-level generalization.
-    - line: Uncertainty quantification and reliability framing
-      what_it_solves: Measures post-hoc confidence and calibration for GUI grounding
-        across models and datasets.
-      what_remains_open: Evidence is limited to single-step grounding, and ranking
-        transfer across model classes is weak, leaving deployment-level reliability
-        unresolved.
-    - line: External memory and execution-harness scaffolding
-      what_it_solves: Improves frozen agents through skill libraries or evidence-driven
-        harness edits that capture repeated failure patterns.
-      what_remains_open: Gains are benchmark-tied and there is no formal account of
-        when harness or skill changes are safe, composable, or transferable.
-    - line: Weakly supervised and online RL data scaling
-      what_it_solves: Reduces annotation dependence and synthesizes verifiable tasks
-        for training computer-use agents.
-      what_remains_open: Generalization bounds are absent; reported gains concentrate
-        on OSWorld, ScienceBoard, DragOn, and related evaluation suites.
+    - line: Realistic GUI task abstraction and benchmark design
+      what_it_solves: Captures real desktop, dynamic short-video, and drag-based interactions;
+        adds fine-grained sub-goal scoring, cost-accuracy, or drag-coverage metrics
+        beyond click-only task success.
+      what_remains_open: Generalization beyond specific platforms and interaction
+        types is not established, and several benchmark limitations are empty in the
+        evidence packet, so coverage and failure boundaries remain verification gaps.
+    - line: Reliability and uncertainty quantification for GUI grounding
+      what_it_solves: Benchmarks post-hoc UQ methods across vision-language models
+        and GUI grounding datasets; compares rank stability and conformal click-region
+        coverage for spatial safety.
+      what_remains_open: The evidence covers single-step grounding only, not multi-step
+        agent trajectories; cross-model and cross-interface UQ transfer is weak, and
+        conformal coverage degrades under distribution shift.
+    - line: Scalable supervision and task synthesis for computer-use agents
+      what_it_solves: Reduces reliance on expensive annotations through verifiable
+        synthesized RL tasks or weakly supervised visual grounding from unannotated
+        screenshots; reports large sample-efficiency or data-efficiency gains.
+      what_remains_open: Validation is concentrated on OSWorld, ScienceBoard, and
+        related baselines; direct evidence of transfer to heterogeneous GUI/CLI workflows
+        and dynamic interfaces is missing.
+    - line: Interaction abstractions and execution-harness self-improvement
+      what_it_solves: Encodes multimodal hierarchical skills or optimizes the executable
+        harness around frozen backbone models; uses visual artifacts, repeated runs,
+        and before-after screenshots to improve UI identification and workflow verification.
+      what_remains_open: Transfer beyond the evaluated benchmarks such as CUA-World,
+        OSExpert-Eval, OSWorld-Verified, and WindowsAgentArena is partially shown
+        but not fully bounded; evidence for noisy interface variability and broader
+        action types is incomplete.
     consensus:
-    - Evaluation should separate end-to-end success from sub-goal or capability-level
-      behavior.
-    - Current computer-use agents remain brittle under dynamic interaction, imperfect
-      observation control, or weak grounding.
-    - External skills, harness changes, or additional training data can improve empirical
-      performance, but claims remain mostly empirical rather than formal.
+    - Aggregate task success alone hides important sub-goal, observation, and interaction
+      differences among GUI agents.
+    - Visual grounding and multimodal interface evidence improve UI element identification
+      and workflow state verification compared with text-only or no-skill baselines.
+    - Frozen-model, harness-level, or data-centric improvements can yield measurable
+      gains without retraining the backbone model.
     disagreements:
-    - 'Where to improve: model parameters through weak supervision or online RL versus
-      external skill/harness modifications around frozen models.'
-    - 'What to evaluate: static goal completion, dynamic information efficiency, single-step
-      grounding, or drag-based interaction coverage.'
-    - 'What uncertainty transfer to expect: within-model ranking stability is strong,
-      but cross-model and cross-interface transfer is weak.'
+    - 'Evaluation targets differ: single-step executable grounding versus multi-step
+      desktop workflows, dynamic living-screen tasks, and drag-based interaction suites.'
+    - 'Training and adaptation strategies differ: verifiable synthetic online RL,
+      weakly supervised visual grounding, multimodal skill retrieval, and frozen-harness
+      optimization make different assumptions about supervision and deployment.'
+    - 'Reliability framing differs: post-hoc uncertainty calibration focuses on spatial
+      coverage, while evidence-driven harness evolution focuses on observed action
+      effects and repeated-run diagnosis.'
     open_questions:
-    - Do skill and harness gains transfer beyond OSWorld, CUA-World, ScienceBoard,
-      WindowsAgentArena, dynamic-screen, and drag-based suites?
-    - Can single-step GUI grounding uncertainty be extended into multi-step trajectory-level
-      reliability under distribution shift?
-    - Which formal assumptions would connect verifiable task synthesis and weak supervision
-      to expected agent behavior and failure boundaries?
+    - Can gains from task synthesis, skill libraries, or harness edits transfer across
+      unseen applications, platforms, and GUI/CLI interaction modes?
+    - How should uncertainty quantification and conformal safety be extended from
+      single-step grounding to multi-step agent trajectories under distribution shift?
+    - Do observed failures such as over- and under-observation reflect missing observation-control
+      capabilities, absent in current agent abstractions beyond short-video benchmark
+      evidence?
   literature_review_zh:
     研究路线矩阵:
-    - 路线: 任务形式化与能力缺口评测
-      解决的问题: 定义GUI/CLI、动态界面和拖拽交互的任务空间，揭示观察控制等能力缺口。
-      尚未覆盖: 覆盖受平台和交互类型限制，形式条件未与模型保证或轨迹级泛化联系。
-    - 路线: 不确定性与可靠性框架
-      解决的问题: 度量GUI定位的后验置信度与校准稳定性。
-      尚未覆盖: 仅覆盖单步定位，跨模型迁移弱，缺少多步部署级可靠性结论。
-    - 路线: 外部记忆与执行框架脚手架
-      解决的问题: 通过技能库或证据驱动harness编辑提升冻结智能体。
-      尚未覆盖: 收益依赖具体基准，尚未形式化说明脚手架修改在何种条件下安全可组合且可迁移。
-    - 路线: 弱监督与在线RL数据扩展
-      解决的问题: 减少标注依赖并合成可验证任务。
-      尚未覆盖: 缺少泛化边界；报告结果集中在OSWorld、ScienceBoard、DragOn等评测。
+    - 路线: 真实GUI任务抽象与基准设计
+      解决的问题: 覆盖真实桌面、动态短视频和拖拽交互；增加子目标细粒度评分、成本-准确性或拖拽覆盖等指标，而不只看点击任务成功率。
+      尚未覆盖: 超出特定平台和交互类型的泛化尚未验证；证据包中多个基准的局限性字段为空，覆盖范围和失败边界属于验证缺口。
+    - 路线: GUI基础的不确定性与可靠性量化
+      解决的问题: 跨视觉语言模型和GUI定位数据集比较后验UQ方法；测量排名稳定性和共形点击区域覆盖，以支持空间安全。
+      尚未覆盖: 证据只覆盖单步可执行定位，而非多步智能体轨迹；跨模型和跨接口UQ迁移弱，共形覆盖在分布偏移下会下降。
+    - 路线: 可扩展监督与任务合成
+      解决的问题: 通过可验证合成强化学习任务或从无标注截图的弱监督视觉定位，降低对昂贵人工标注的依赖，并报告样本或数据效率收益。
+      尚未覆盖: 验证集中在OSWorld、ScienceBoard及相关基线；缺少在异构GUI/CLI工作流和动态界面上的直接迁移证据。
+    - 路线: 交互抽象与执行harness自改进
+      解决的问题: 编码多模态分层技能或围绕冻结骨干模型优化执行harness；利用视觉工件、重复运行和操作前后截图改进UI识别与工作流验证。
+      尚未覆盖: 在CUA-World、OSExpert-Eval、OSWorld-Verified和WindowsAgentArena之外的边界尚未完全界定；噪声界面可变性和更广泛动作类型的证据不完整。
     共识:
-    - 评测需要区分端到端成功与子目标或能力表现。
-    - 当前计算机使用智能体在动态交互、观察控制和UI定位上仍脆弱。
-    - 外部技能、harness或训练数据能提升经验表现，但结论多为实证而非形式保证。
+    - 仅看总体任务成功率会掩盖GUI智能体在子目标、观察和交互上的重要差异。
+    - 视觉定位和多模态界面证据相比纯文本或无技能基线能够改善UI元素识别与工作流状态验证。
+    - 冻结模型、harness层或数据驱动改进可以在不重新训练骨干模型的情况下带来可测量提升。
     分歧:
-    - 改进层级：模型参数训练还是冻结模型外围技能与harness。
-    - 评测目标：静态任务完成、动态信息效率、单步定位或拖拽交互覆盖。
-    - 不确定性迁移预期：模型内排名稳定，但跨模型和跨接口迁移弱。
+    - 评测目标不同：单步可执行定位与多步桌面工作流、动态屏幕任务和拖拽交互套件各有侧重。
+    - 训练与适应策略不同：可验证合成在线强化学习、弱监督视觉定位、多模态技能检索和冻结harness优化对监督与部署假设不同。
+    - 可靠性框架不同：后验UQ校准关注空间覆盖，而证据驱动harness演化关注观察到的行动效果和重复运行诊断。
     开放问题:
-    - 技能与harness收益能否迁移到OSWorld、CUA-World、ScienceBoard、WindowsAgentArena及动态/拖拽场景之外？
-    - 单步GUI定位的不确定性结论能否扩展为多步轨迹的部署级可靠性？
-    - 哪些形式假设能把可验证任务合成与弱监督训练连接到预期行为和失败边界？
+    - 任务合成、技能库或harness编辑带来的提升能否迁移到未见的应用、平台和GUI/CLI交互模式？
+    - 如何把不确定性量化和共形安全从单步定位扩展到分布偏移下的多步智能体轨迹？
+    - 过度观察与观察不足等失败是否反映当前智能体抽象缺失观察控制能力，而不仅限于短视频基准中的现象？
   synthesis_status: llm
   generation_notes: []
 - id: survey
@@ -680,7 +707,7 @@ topics:
   description: Surveys, taxonomies, tutorials, position papers, or roadmap papers
     for GUI agents
   description_zh: ''
-  paper_count: 116
+  paper_count: 117
   top_tags:
   - AI
   - CL
@@ -696,7 +723,7 @@ topics:
     methodology_quality: 52.5
     recency: 99.3
     reproducibility: 37.9
-    topical_relevance: 36.2
+    topical_relevance: 36.1
   top_papers:
   - id: bridging-videoqa-and-video-guided-agentic-tasks-via-generali-2026
     title: Bridging VideoQA and Video-Guided Agentic Tasks via Generalized Keyframe
@@ -747,100 +774,97 @@ topics:
     score: 66.8
     url: https://arxiv.org/abs/2606.16659v1
   related_work_outline:
-  - 'Mainstream direction: The 2024–2026 frontier centers on end-to-end vision-language
-    GUI/computer-use agents, with scalable environment-grounded supervision or reinforcement
-    learning and benchmarked task completion as the main path.'
-  - 'Shared research pattern: Papers combine a frozen or fine-tuned VLM/MLLM with
-    environment-derived evidence—dense annotations, repeated runs, synthesized tasks,
-    or context actions—to improve GUI grounding and long-horizon success.'
-  - 'Key differences: Work splits by objective layer, from static single-step grounding
-    and uncertainty to long-horizon execution; by training strategy, such as fine-tuning,
-    online RL, harness optimization, or decoder-free latent scoring; and by platform,
-    including desktop, mobile, web, and video-guided settings.'
-  - 'Trend evolution: Within the narrow 2024–2026 frontier, research is moving from
-    passive benchmarking toward controllable environments, verifiable task synthesis,
-    reliability and efficiency metrics, and self-improving execution harnesses.'
-  - 'Open questions: Cross-platform and distribution-shift transfer, the minimal supervision
-    needed for reliable long-horizon behavior, and whether uncertainty or verification
-    metrics predict deployment robustness remain unresolved.'
+  - 'Mainstream direction: GUI agent research is shifting toward verifiable task synthesis,
+    dense interface supervision, and self-improving harnesses that improve frozen
+    or fine-tuned vision-language models on OSWorld, ScienceBoard, and related benchmarks.'
+  - 'Shared research pattern: screenshots, accessibility trees, interface transitions,
+    or repeated runs serve as evidence for grounding, diagnosis, or training, with
+    evaluation centered on task completion and grounding accuracy.'
+  - 'Key differences: supervision ranges from online RL and SFT to harness optimization;
+    action policies vary from text decoding to latent candidate scoring; evaluation
+    spans single-step grounding, long-horizon control, and safety judgment.'
+  - 'Trend evolution: across 2024-2026 the frontier is moving from static grounding
+    data toward verifiable online RL, proactive context management, efficient latent
+    policies, and reliability benchmarking.'
+  - 'Open questions: cross-interface transfer, multi-step uncertainty, and safety
+    remain unresolved; the packet lacks explicit survey or taxonomy texts and reproducible
+    artifacts for several high-scoring papers.'
   related_work_outline_zh:
-  - 主流方向：2024–2026年前沿集中在端到端视觉语言GUI/计算机使用智能体，通过可扩展环境监督或强化学习，并以基准任务完成度作为主要评价路径。
-  - 研究共性：论文常用冻结或微调的VLM/MLLM，结合密集标注、重复运行、合成任务或上下文动作等环境证据，以提升GUI定位与长程任务成功。
-  - 关键差异：研究在静态单步定位/不确定性、长程执行、微调/在线RL/harness优化/无解码器潜空间策略，以及桌面、移动、网页、视频GUI等设置上存在分化。
-  - 趋势演进：在当前窄年份窗口内，研究正从被动基准评测转向可控环境、可验证任务合成、可靠性和效率指标，以及自改进执行框架。
-  - 开放问题：跨平台与分布偏移迁移、可靠长程行为所需的最少监督，以及不确定性/验证指标能否预测真实部署鲁棒性，仍然缺少系统证据。
+  - 主流方向：GUI 智能体研究正从单步定位转向可验证任务合成、密集界面监督和自改进执行框架，并在 OSWorld、ScienceBoard 等基准上提升完成率。
+  - 研究共性：多数工作以截图、可访问性树、界面变化或重复运行作为诊断和训练证据，并以任务完成率和定位准确率作为核心评测。
+  - 关键差异：监督信号涵盖在线 RL、监督微调和框架优化；动作表示分文本解码与潜空间候选评分；评测场景从单步定位到长程控制和安全判断不一。
+  - 趋势演进：2024-2026 年内，研究从静态定位基准向可验证在线 RL、主动上下文管理、低延迟潜空间策略和不确定性基准演进。
+  - 开放问题：跨界面迁移、多步不确定性与安全评测仍不清晰；证据包缺少显式综述或分类体系文本，多处代码与数据可复现性待验证。
   literature_review:
     line_of_work_matrix:
-    - line: Scalable environment-grounded supervision
-      what_it_solves: Reducing GUI grounding and long-horizon data scarcity through
-        controllable environments and dense or synthesized annotations.
-      what_remains_open: Coverage beyond desktop and mobile settings, and whether
-        held-out gains transfer to unseen platforms or domain-shifted interfaces.
-    - line: Self-improvement via harness and RL optimization
-      what_it_solves: Improving frozen or open GUI models by optimizing execution
-        harnesses, verifiable task synthesis, and efficient rollout allocation.
-      what_remains_open: Whether observed gains depend on benchmark-specific assumptions
-        and repeated rollout evidence rather than general agent capacity.
-    - line: Efficiency-oriented policy design
-      what_it_solves: Reducing inference latency and parameter cost for mobile GUI
-        action selection through latent-space scoring or compact action policies.
-      what_remains_open: Accuracy remains below fine-tuned VLM baselines, and evaluation
-        is narrow or lacks broad out-of-distribution evidence.
-    - line: Reliability and risk benchmarking
-      what_it_solves: Measuring uncertainty, grounding robustness, and fraud-detection
-        behavior under controlled evidence conditions.
-      what_remains_open: Most evidence is single-step or shortcut-suppressed, so the
-        connection to multi-step real-world deployment reliability is unresolved.
+    - line: Verifiable task synthesis and self-improving harnesses
+      what_it_solves: Scales online RL and improves frozen GUI agents through verifiable
+        tasks and evidence-driven source edits.
+      what_remains_open: Evidence of transfer beyond OSWorld-Verified and WindowsAgentArena,
+        plus robustness across heterogeneous GUI domains, is still limited.
+    - line: Dense grounding supervision from controllable interfaces
+      what_it_solves: Generates large-scale element-level annotations to improve GUI
+        grounding and long-horizon task completion for vision-language models.
+      what_remains_open: Controlled desktop conditions may not cover mobile and web
+        distribution shifts or unseen application layouts.
+    - line: Efficient latent action policies and proactive context management
+      what_it_solves: Reduces inference cost and parameter count for mobile GUI control
+        while preserving critical long-horizon context.
+      what_remains_open: Reported accuracy is often below fine-tuned VLM baselines,
+        and evaluation remains concentrated on limited mobile benchmarks such as AndroidControl
+        and MobileWorld.
+    - line: Reliability, uncertainty, and safety evaluation
+      what_it_solves: Benchmarks post-hoc uncertainty ranking transfer for GUI grounding
+        and SMS-to-webpage fraud judgment when reputation shortcuts are removed.
+      what_remains_open: Single-step grounding and artificially sanitized fraud settings
+        are not yet extended to multi-step real deployment trajectories.
     consensus:
-    - Vision-language or multimodal LLMs are treated as the default backbone for GUI
-      agents, with evaluation anchored to task-completion or grounding benchmarks.
-    - Scalable supervision from environments—dense annotations, verifiable task generation,
-      repeat-rollout evidence, or context actions—is used to improve long-horizon
-      performance.
-    - Reliability, uncertainty, and efficiency are emerging as evaluation dimensions
-      beyond raw task accuracy.
+    - Treating screenshots, accessibility trees, interface transitions, or repeated
+      task runs as evidence for grounding, diagnosis, or supervision is a shared pattern.
+    - Task completion and GUI grounding accuracy are the dominant evaluation targets,
+      often reported on held-out tasks or external benchmarks.
+    - Cross-interface generalization and multi-step deployment reliability are treated
+      as critical unsolved problems.
     disagreements:
-    - Frozen-model adaptation via harness or context changes contrasts with fine-tuning
-      and online RL strategies, implying different assumptions about model modification
-      and sample efficiency.
-    - Some works evaluate single-step grounding or uncertainty while others target
-      long-horizon task completion, making leaderboard-level comparisons misleading.
-    - Deployment settings differ across mobile, desktop, web, and video-guided interfaces,
-      as well as shortcut-suppressed versus shortcut-available environments, changing
-      failure modes and evidence compatibility.
+    - 'Supervision signal differs: verifiable online RL, SFT on dense annotations,
+      and frozen-backbone harness optimization coexist.'
+    - 'Action representation differs: latent-space candidate scoring versus token-by-token
+      text decoding.'
+    - 'Evaluation scope differs: single-step grounding and uncertainty, long-horizon
+      desktop or mobile control, and safety-specific fraud detection are not yet comparable.'
     open_questions:
-    - What supervision mixture is minimally sufficient for reliable cross-platform
-      GUI control without target-specific retraining or reranking?
-    - How should uncertainty, verification, and grounding metrics be linked to multi-step
-      deployment risk under interface and distribution shift?
-    - Which gains from dense environment supervision, harness evolution, or online
-      RL reflect general capability rather than benchmark-specific adaptation?
+    - Which supervision signal transfers most reliably across OS, desktop, web, and
+      mobile interfaces?
+    - Can single-step or shortcut-removed reliability evaluation extend to multi-step
+      real deployments without losing coverage or calibration?
+    - How can method gain be separated from benchmark setting bias when code, data,
+      or full limitation details are missing?
   literature_review_zh:
     研究路线矩阵:
-    - 路线: 可扩展环境监督
-      解决的问题: 通过可控环境与密集或合成标注，缓解GUI定位和长程任务的数据稀缺。
-      尚未覆盖: 对桌面和移动之外平台的覆盖，以及留出增益能否迁移到未见平台或界面分布偏移，仍不明确。
-    - 路线: 通过harness与在线RL实现自改进
-      解决的问题: 优化执行框架、可验证任务合成和高效rollout分配，以改进冻结或开放GUI模型。
-      尚未覆盖: 所得提升是否依赖基准特定假设和重复运行证据，而非更通用的智能体能力，仍需验证。
-    - 路线: 效率导向的策略设计
-      解决的问题: 通过潜空间评分或紧凑动作策略，降低移动GUI动作选择的推理延迟与参数成本。
-      尚未覆盖: 准确率仍低于微调VLM基线，且评测范围有限或缺少广泛分布外证据。
-    - 路线: 可靠性与风险基准
-      解决的问题: 在受控证据条件下衡量不确定性、定位鲁棒性和欺诈检测行为。
-      尚未覆盖: 多数证据限于单步或抑制捷径的设置，与多步真实部署可靠性的关联尚未解决。
+    - 路线: 可验证任务合成与自改进执行框架
+      解决的问题: 通过可验证任务和证据驱动的框架编辑，提升冻结或在线训练 GUI 智能体的任务完成率。
+      尚未覆盖: OSWorld-Verified 和 WindowsAgentArena 之外的跨界面迁移与鲁棒性证据仍有限。
+    - 路线: 可控桌面界面中的密集定位监督
+      解决的问题: 生成大规模元素级标注，提升视觉语言模型在 GUI 定位和长程任务上的表现。
+      尚未覆盖: 受控桌面条件可能未覆盖移动与网页分布偏移，以及未见应用布局。
+    - 路线: 高效潜空间动作策略与主动上下文管理
+      解决的问题: 降低移动 GUI 动作决策的参数和推理成本，并在长时程任务中保持关键上下文。
+      尚未覆盖: 报告准确率常低于细调 VLM 基线，评估集中在 AndroidControl、MobileWorld 等有限场景。
+    - 路线: 面向可靠性、不确定性与安全判断的评测
+      解决的问题: 度量 GUI 定位的后验不确定性排序迁移，并在去除信誉捷径后评测短信到网页欺诈判断。
+      尚未覆盖: 单步定位和人工屏蔽的诈骗场景尚未扩展到多步真实部署轨迹。
     共识:
-    - 视觉语言或多模态LLM被视作GUI智能体的默认骨干，评测主要锚定任务完成或定位基准。
-    - 来自环境的可扩展监督——密集标注、可验证任务生成、重复运行证据或上下文动作——被用于提升长程表现。
-    - 可靠性、不确定性和效率正在成为原始任务准确率之外的评测维度。
+    - 多项研究把截图、可访问性树、界面变化或重复运行作为诊断、训练或监督证据。
+    - 评测普遍围绕任务完成率和 GUI 定位准确率，并以留出任务或外部基准验证提升。
+    - 跨界面泛化和多步部署可靠性被共同视为尚未解决的关键问题。
     分歧:
-    - 冻结模型通过harness或上下文调整与微调及在线RL策略形成对比，反映对模型修改和样本效率的不同假设。
-    - 一部分工作评测单步定位或不确定性，另一部分面向长程任务完成，导致跨排行榜比较可能失真。
-    - 移动、桌面、网页和视频引导界面，以及抑制或保留捷径的环境差异，会改变失败模式与证据兼容性。
+    - 监督信号不同：可验证在线 RL、密集标注监督微调与冻结骨干的框架优化并存。
+    - 动作表示不同：潜空间候选评分与逐 token 文本解码形成两条并列策略。
+    - 评测范围不同：单步定位与不确定性、长程桌面或移动控制、安全欺诈判断之间尚未建立可比性。
     开放问题:
-    - 哪些监督组合足以支撑可靠跨平台GUI控制，而无需目标特定重训或重排？
-    - 如何将不确定性、验证和定位指标与界面及分布偏移下的多步部署风险相连接？
-    - 密集环境监督、harness演进或在线RL带来的提升，在多大程度上来自通用能力而非基准特定适配？
+    - 哪种监督信号能最可靠地跨 OS、桌面、网页和移动界面迁移？
+    - 单步或去除捷径的可靠性评测能否扩展到多步真实部署而不降低覆盖或校准？
+    - 在高分论文缺少代码、数据或完整局限性说明时，如何区分方法增益与基准设置偏差？
   synthesis_status: llm
   generation_notes: []
 - id: application
@@ -849,7 +873,7 @@ topics:
   description: Domain applications of GUI agents, such as office automation, mobile
     apps, web tasks, software operation, or professional tools
   description_zh: ''
-  paper_count: 145
+  paper_count: 146
   top_tags:
   - AI
   - CL
@@ -863,10 +887,10 @@ topics:
     citation_impact: 0.0
     citation_velocity: 0.0
     graph_prestige: 0.0
-    methodology_quality: 59.2
+    methodology_quality: 59.0
     recency: 99.5
     reproducibility: 38.8
-    topical_relevance: 40.3
+    topical_relevance: 40.2
   top_papers:
   - id: macagentbench-benchmarking-ai-agents-on-real-world-macos-de-2026
     title: 'MacAgentBench: Benchmarking AI Agents on Real-World macOS Desktop'
@@ -910,102 +934,106 @@ topics:
     score: 68.5
     url: https://arxiv.org/abs/2610.37786v1
   related_work_outline:
-  - 'Mainstream direction: constructing application-grounded GUI agent benchmarks
-    and reusable artifacts for real workflows across desktop, web, mobile, dynamic
-    video, and drag-based interfaces.'
-  - 'Shared research pattern: evaluate frontier models with rule-based or fine-grained
-    scoring, identify real-world operation gaps, then introduce skills, replay programs,
-    environments, or representation changes to improve downstream performance.'
-  - 'Key differences: some work prioritizes evaluation coverage and interaction realism,
-    while others target reusable skill memory, training-data generation, or perception/action
-    modeling; optimized outcomes include success rate, cost-accuracy, speed, and grounding.'
-  - 'Trend evolution: the visible evidence is concentrated in the 2026 frontier, shifting
-    from click-focused static tasks toward dynamic content, multi-application software
-    operation, drag interactions, and scalable reusable environments.'
-  - 'Open questions: whether benchmark gains transfer to unseen office and professional
-    tools, how observation control and cross-platform generalization behave in dynamic
-    interfaces, and how reproducibility can be verified when code and limitation evidence
-    are limited.'
+  - 'Mainstream direction: large-scale GUI agent benchmarks and interaction datasets
+    covering desktop, mobile, web, dynamic short-video, and drag tasks, with sub-goal,
+    cost-accuracy, and capability-based metrics.'
+  - 'Shared research pattern: grounding agents in real or reconstructed application
+    environments, comparing to human or strong VLM baselines, and decomposing tasks
+    to isolate observation, grounding, and completion failures.'
+  - 'Key differences: interaction modes span GUI+CLI, drag, dynamic short-video, and
+    video-guided tasks; evaluation targets range from pass@1 to cost-accuracy and
+    sub-goal fidelity; reuse differs by skill library, state-machine replay, or trajectory
+    fine-tuning.'
+  - 'Trend evolution: available high-rank evidence is concentrated in 2026 within
+    the 2024-2026 window, moving from static click-oriented suites toward dynamic
+    multimodal and source-grounded web/desktop environments, with more emphasis on
+    observation control, keyframe selection, and generated trajectories.'
+  - 'Open questions: whether environment fidelity and benchmark gains transfer to
+    operational workflows, how to prevent over- and under-observation while preserving
+    efficiency, and how missing code, dataset, and limitation evidence affects reproducibility.'
   related_work_outline_zh:
-  - 主流方向：围绕桌面、网页、移动端、动态视频和拖拽交互等真实应用构建 GUI 智能体评测与可复用工件。
-  - 研究共性：用规则化或细粒度评分评估前沿模型，发现真实应用差距，再通过技能库、重放程序、环境重建或表示学习提升下游表现。
-  - 关键差异：部分工作侧重评测覆盖与交互真实性，部分侧重技能记忆、训练数据或感知动作建模；优化目标包括成功率、成本-准确性、速度与 grounding。
-  - 趋势演进：可见证据集中在 2026 年前沿，从静态点击任务转向动态内容、多应用软件操作、拖拽交互和规模化可复用环境。
-  - 开放问题：基准提升能否迁移到未见过的办公与专业工具；动态界面中的观察控制与跨平台泛化；以及代码和局限证据有限时的可复现性验证。
+  - 主流方向：围绕真实桌面、移动、网页、短视频与拖拽等应用场景，建设大规模GUI智能体基准和交互数据集，并引入子目标完成度、成本-精度等细粒度指标。
+  - 研究共性：在真实或重建应用环境中进行评测，对比强视觉语言模型或人类基线，并通过任务分解定位观察、定位和完成能力。
+  - 关键差异：交互模式覆盖GUI+CLI、拖拽、动态短视频和视频引导；评测目标从Pass@1到成本-精度、子目标差异；复用策略有技能库、状态机重放和轨迹微调。
+  - 趋势演进：可获得的高排序证据集中在2026年，属于当前前沿演进；方向从静态点击式基准转向动态多模态、真实或可扩展重构环境，关注观察控制、关键帧选取和轨迹生成。
+  - 开放问题：环境保真度和成功率提升能否转化为真实运营效果；观察不足与过度及跨界面泛化如何解决；现有代码、数据集和局限性披露仍不完整。
   literature_review:
     line_of_work_matrix:
-    - line: Application benchmark coverage and interaction realism
-      what_it_solves: Characterizes GUI operation across real desktop apps, drag gestures,
-        dynamic short-video feeds, and video-guided workflows.
-      what_remains_open: Current suites remain platform- or interaction-specific,
-        and frontier agents still lack observation control under joint accuracy-efficiency
-        evaluation.
-    - line: Reusable skill and program memory
-      what_it_solves: Compresses successful runs or domain knowledge into multimodal
-        skills, state-machine programs, or retrieval libraries for repeated computer-use
-        tasks.
-      what_remains_open: Evidence centers on repeated-task speed and accuracy gains;
-        transfer to unseen apps, changing workflows, and deployment drift remains
-        unverified.
-    - line: Environment and training-data construction
-      what_it_solves: Reconstructs source-grounded, reusable web environments and
-        trajectories to scale agent evaluation and fine-tuning.
-      what_remains_open: Requires initial per-site setup and authorization, while
-        downstream gains are reported on selected benchmarks without broader operational
-        safety evidence.
-    - line: Perception and action learning for GUI agents
-      what_it_solves: Improves grounding, navigation, or video-conditioned action
-        through diffusion vision-language modeling and task-aware keyframe selection.
-      what_remains_open: Comparisons are tied to specific baselines or VideoQA metrics,
-        with limited visible code or limitation evidence and unclear cross-application
-        transfer.
+    - line: Real-application GUI benchmarks and fine-grained evaluation
+      what_it_solves: Captures desktop, mobile, web, dynamic short-video, and drag-based
+        application tasks, with tasks sets, capability annotations, sub-goal checks,
+        and cost-accuracy metrics for diagnosis.
+      what_remains_open: Coverage is limited to selected platforms and categories;
+        dynamic settings do not yet reach human-level observation control, and real
+        operational outcome transfer remains an evidence gap.
+    - line: Reusable knowledge and program memory for repeated computer-use tasks
+      what_it_solves: Encodes multimodal skill artifacts or compiles successful trajectories
+        into state-machine programs to improve UI grounding, workflow verification,
+        and faster repeated execution.
+      what_remains_open: Generalization across apps and interface shifts is not resolved,
+        and retrieval, fallback, and dependence on successful demonstrations still
+        need verification.
+    - line: Scalable environment reconstruction and trajectory generation
+      what_it_solves: Automatically rebuilds source-grounded web or interaction environments
+        from real URLs and generates trajectories for fidelity auditing and downstream
+        agent fine-tuning.
+      what_remains_open: Requires initial site setup and authorization; transfer beyond
+        covered real-world domains/categories and direct deployment outcomes are under-evidenced.
+    - line: Model architecture and observation selection for visual grounding
+      what_it_solves: Improves visual GUI input handling through diffusion vision-language
+        modeling or task-aware keyframe selection for video-guided agent tasks.
+      what_remains_open: Cross-platform comparison is incomplete, dynamic observation
+        overload is not fully solved, and reproducibility signals remain partial for
+        several routes.
     consensus:
-    - Frontier GUI models still underperform human-level operation on complex applications
-      when efficiency and sub-goal completion are measured jointly.
-    - Task-specific artifacts such as visual skills, replay programs, or reconstructed
-      environments can substantially improve downstream computer-use performance.
-    - Deterministic and fine-grained rule-based evaluation is becoming common for
-      capturing partial success and verifying task execution.
+    - Research uses real or reconstructed application environments and multimodal
+      screenshots or video as agent input.
+    - Single success rate is insufficient for diagnosis, so finer metrics such as
+      sub-goal completion, cost-accuracy, and environment fidelity are introduced.
+    - Frontier models still do not fully solve dynamic real-world GUI tasks; skill
+      libraries, generated training trajectories, or model adaptation give measurable
+      gains.
     disagreements:
-    - Some work targets evaluation coverage of a single platform or interaction type,
-      while others target reusable artifacts or model training across platforms.
-    - 'Interventions optimize different outcomes: multimodal skills aid UI identification,
-      replay programs optimize speed, and environment generation optimizes scalable
-      training data.'
-    - Evaluation targets differ across task success, cost-accuracy, video QA accuracy,
-      grounding and navigation, or compilation-time safety checks.
+    - 'Evaluation target differs: static desktop/web task success, drag interaction
+      grounding, dynamic short-video cost-accuracy, and video-guided task correctness
+      are measured separately.'
+    - Interaction mode differs across GUI+CLI, drag-based manipulation, living-screen
+      dynamic content, and video-guided operation.
+    - Reuse and training strategy differs among on-demand multimodal skill retrieval,
+      compiled state-machine replay, and supervised fine-tuning on generated trajectories.
     open_questions:
-    - What evidence links improved benchmark scores and reusable skill/replay artifacts
-      to reliable operation in unseen professional or office software tasks?
-    - Which observation-control and interaction-generalization capabilities are needed
-      for dynamic or non-click interfaces beyond short-video platforms?
-    - How transferable are fine-tuning and skill gains when code, datasets, and limitation
-      details are not consistently reported?
+    - How do improvements on reconstructed or source-grounded environments transfer
+      to real office, mobile, or software-operation workflows when interface structure
+      changes?
+    - What observation-control mechanism can prevent over- and under-observation in
+      dynamic interfaces without hurting task efficiency?
+    - How much do missing code, dataset, baseline, and limitation details limit independent
+      verification of the reported gains?
   literature_review_zh:
     研究路线矩阵:
-    - 路线: 应用基准覆盖与交互真实性
-      解决的问题: 描述真实桌面应用、拖拽手势、动态短视频流和视频引导工作流中的 GUI 操作表现。
-      尚未覆盖: 现有套件仍受限于平台或交互类型，前沿智能体在准确性与效率联合评估下仍缺乏观察控制。
-    - 路线: 可复用技能与程序记忆
-      解决的问题: 将成功运行或领域知识压缩为多模态技能、状态机程序或检索库，用于重复计算机任务。
-      尚未覆盖: 证据集中在重复任务的加速与准确性收益，尚未验证其在未见应用、工作流变化和部署漂移下的迁移。
-    - 路线: 环境与训练数据构建
-      解决的问题: 从真实来源重建可复用的 Web 环境和轨迹，以扩大智能体评估与微调规模。
-      尚未覆盖: 需要逐站点初始设置和授权，下游收益仅在选定基准上报告，缺少更广泛运营安全证据。
-    - 路线: GUI 智能体的感知与动作学习
-      解决的问题: 通过扩散视觉语言建模和任务感知关键帧选择改善 grounding、导航或视频条件下的动作。
-      尚未覆盖: 比较依赖特定基线或 VideoQA 指标，可见代码与局限证据有限，跨应用迁移未建立。
+    - 路线: 真实应用GUI基准与细粒度评估
+      解决的问题: 覆盖桌面、移动、网页、动态短视频和拖拽等应用任务，提供任务集、能力标注、子目标检查或成本-精度指标以支持诊断。
+      尚未覆盖: 平台与类别覆盖有限；动态环境中尚未达到人类级观察控制；真实运营结果迁移仍缺少证据。
+    - 路线: 可复用知识与程序记忆
+      解决的问题: 以多模态技能工件或把成功轨迹编译为状态机程序，改善界面元素识别、工作流状态验证和重复任务加速。
+      尚未覆盖: 跨应用和界面变化时的泛化未解决；检索、回退机制及对成功演示的依赖仍需验证。
+    - 路线: 可扩展环境重建与轨迹生成
+      解决的问题: 从真实URL自动重建基于源的可复用Web或交互环境，并生成轨迹用于保真度审计和下游智能体微调。
+      尚未覆盖: 需要逐站点初始设置和授权；跨领域迁移与直接部署结果证据不足。
+    - 路线: 面向视觉落地的模型与观察选择
+      解决的问题: 通过扩散视觉语言模型或任务感知关键帧选择，改善GUI视觉输入处理和视频引导任务表现。
+      尚未覆盖: 跨平台统一对比不足；动态观察过载未完全解决；部分路线的复现与局限性披露仍不完整。
     共识:
-    - 在同时衡量效率和子目标完成度时，前沿 GUI 模型在复杂应用上仍低于人类水平。
-    - 视觉技能、重放程序或重建环境等任务特定工件能显著提升下游计算机使用表现。
-    - 确定性和细粒度规则化评测正被广泛用于捕捉部分成功并验证任务执行。
+    - 研究普遍使用真实或重建应用环境，并以截图、视频和文本作为智能体输入。
+    - 单一成功率不足以诊断能力，因此子目标完成度、成本-精度和环境保真度等指标被引入。
+    - 前沿模型仍未能完全解决动态真实GUI任务；技能库、生成训练轨迹或模型适配可带来可测量提升。
     分歧:
-    - 部分工作聚焦单一平台或交互类型的评测覆盖，部分工作则面向跨平台的可复用工件或模型训练。
-    - 干预优化目标不同：多模态技能改善 UI 识别，重放程序优化速度，环境生成优化规模化训练数据。
-    - 评测目标在任务成功率、成本-准确性、视频问答精度、grounding 与导航、编译期安全检查之间存在差异。
+    - 评测目标不同：静态桌面/网页成功率、拖拽定位、动态短视频成本-精度和视频引导正确性被分别衡量。
+    - 交互模式不同：GUI+CLI、拖拽操作、动态屏幕内容和视频引导操作分别覆盖不同界面条件。
+    - 复用与训练策略不同：按需检索多模态技能、编译状态机重放和基于生成轨迹监督微调走不同路线。
     开放问题:
-    - 有什么证据能把提升后的基准分数和可复用技能/重放工件，与未见过的专业或办公软件中的可靠操作联系起来？
-    - 短视频平台之外的动态或非点击界面需要哪些观察控制与交互泛化能力？
-    - 当代码、数据集和局限信息未一致披露时，微调和技能收益的可迁移性如何验证？
+    - 在界面结构变化时，重建环境或基于源环境上的提升如何迁移到真实办公、移动或软件操作流程？
+    - 动态界面下应通过什么机制控制过度观察和观察不足，同时不降低任务效率？
+    - 缺失的代码、数据集、基线和局限性信息会在多大程度上影响独立验证与结果解释？
   synthesis_status: llm
   generation_notes: []
