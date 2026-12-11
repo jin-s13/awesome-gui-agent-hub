@@ -245,6 +245,7 @@ A curated hub for GUI agent papers, benchmarks, datasets, projects, and computer
 | 2026 | 38.2 | method | [Online Dense Reinforcement Learning with Planning-Grounding Agent for UI Navigation on Live IOS Apps](https://arxiv.org/abs/2610.39264v1) | While frontier vision-language models demonstrate strong capabilities in user interface (UI) navigation, their high inference costs prohibit everyday use. Conversely, smaller mode... |
 | 2026 | 38.2 | method | [Online Dense Reinforcement Learning with Planning-Grounding Agent for UI Navigation on Live IOS Apps](https://arxiv.org/abs/2610.39264) | While frontier vision-language models demonstrate strong capabilities in user interface (UI) navigation, their high inference costs prohibit everyday use. Conversely, smaller mode... |
 | 2026 | 37.8 | method | [SlimSearcher: Training Efficiency-Aware Web Agents via Adaptive Reward Gating](https://arxiv.org/abs/2606.07074v1) | SlimSearcher trains efficiency-aware web agents using Pareto-efficient filtration and adaptive reward gating to reduce tool calls while maintaining accuracy. |
+| 2026 | 37.7 | method | [Action Decision Models for Computer Use](https://arxiv.org/abs/2612.11711) | Choosing a plausible action does not guarantee progress toward a computer-use task. We introduce Action Decision Models (ADMs), which learn action preferences reusable for both te... |
 | 2026 | 37.7 | method | [Visual Token Routing: Learning to keep tokens that matter](https://arxiv.org/abs/2611.06854v1) | Computer-use agents (CUAs) have recently achieved superhuman performance on several long-horizon benchmarks. However, their computational cost limits their use in long-horizon tas... |
 | 2026 | 37.3 | method, benchmark | [ComAct: Reframing Professional Software Manipulation via COM-as-Action Paradigm](https://arxiv.org/abs/2606.13239v2) | Proposes COM-as-Action paradigm for professional software manipulation using Component Object Model, introduces ComCADBench benchmark, and develops ComActor agent. |
 | 2026 | 37.3 | method | [ScopeMem: Latent Memory That Learns Where to Revise Frozen GUI Agents](https://arxiv.org/abs/2610.26503v1) | Latent memory is gaining ground as a lightweight history supplement for GUI agents. It supplies history to a frozen vision-language model via prefix vectors trained with step-wise... |
@@ -359,4 +360,4 @@ A curated hub for GUI agent papers, benchmarks, datasets, projects, and computer
 
 ---
 
-Total papers: **346**.
+Total papers: **347**.
