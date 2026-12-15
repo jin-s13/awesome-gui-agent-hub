@@ -28,7 +28,7 @@ citation signals, TLDRs, deep analysis notes, and literature-review style summar
 
 ## Snapshot
 
-- Papers indexed: **350**
+- Papers indexed: **352**
 - Datasets indexed: **100**
 - Papers with deep analysis: **181**
 - Papers matched with OpenAlex metadata: **0**
