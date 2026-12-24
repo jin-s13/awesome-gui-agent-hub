@@ -330,6 +330,7 @@ A curated hub for GUI agent papers, benchmarks, datasets, projects, and computer
 | 2026 | 32.2 | method, system | [UI-Venus-2 Technical Report](https://arxiv.org/abs/2609.00028) | Multimodal GUI agents have emerged as a promising paradigm for digital task automation, yet transitioning from benchmark-oriented models to dependable real-world applications rema... |
 | 2026 | 31.8 | method | [AdvSim2Real : Training Web Agents Against Adaptive Prompt Injection in a Web World Model](https://arxiv.org/abs/2610.08773) | AdvSim2Real co-evolves tasks, an injection adversary, and an agent in a web world model, improving web agent robustness against adaptive prompt injection and transferring to real... |
 | 2026 | 31.8 | method | [AgentProofBench: Benchmarking Reusable Verifiers for Web Agents](https://arxiv.org/abs/2610.34634) | Reusable Web-agent verification requires a rule to follow changing requirements and support subsequent execution. We introduce AgentProofBench, which connects paired tests of a fr... |
+| 2026 | 31.8 | method | [Beyond Markup: Interactivity-Aware DOM Filtering for LLM-Based Web Agents](https://arxiv.org/abs/2612.38033v1) | Web agents based on large language models (LLMs) commonly perceive user interfaces (UIs) through Document Object Model (DOM) snapshots, which enable agent task success rates compa... |
 | 2026 | 31.8 | method | [HandsOffBench: Can Agents Autonomously Complete Everyday Projects from Start to Finish?](https://arxiv.org/abs/2612.01122) | Large language models are increasingly deployed as general-purpose assistants to fulfill everyday user requests across applications and services. As their performance on individua... |
 | 2026 | 31.7 | method | [Vigil: Automating Symbolic Verification for Mobile GUI Agents](https://arxiv.org/abs/2612.08860v1) | Mobile GUI agents act directly on personal devices, yet their actions from probabilistic inference remain unbounded with no guarantee before execution. Existing mitigation techniq... |
 | 2026 | 31.7 | method | [What the DOM Forgets: Provenance, Relevance, and Browser-Agent Security](https://arxiv.org/abs/2612.15715v1) | Browser agents operate on browsers optimized around human limitations, despite facing very different constraints. Humans need browsers to be fast and highly interactive, and often... |
@@ -393,4 +394,4 @@ A curated hub for GUI agent papers, benchmarks, datasets, projects, and computer
 
 ---
 
-Total papers: **380**.
+Total papers: **381**.
