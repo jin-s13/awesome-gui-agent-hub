@@ -331,6 +331,7 @@ A curated hub for GUI agent papers, benchmarks, datasets, projects, and computer
 | 2026 | 32.3 | method | [JevAgent: Bringing Decision Models into Agent Systems](https://arxiv.org/abs/2612.26255v1) | Existing agent systems typically make decisions in a System 2-like manner, relying on Large Language Models to generate a chain of thought before predicting the next action, and t... |
 | 2026 | 32.3 | method | [JevAgent: Bringing Decision Models into Agent Systems](https://arxiv.org/abs/2612.26255) | Existing agent systems typically make decisions in a System 2-like manner, relying on Large Language Models to generate a chain of thought before predicting the next action, and t... |
 | 2026 | 32.3 | method | [ProSeek-Bench: Do Mobile Agents Know What to Seek and When to Proact?](https://arxiv.org/abs/2612.26541v1) | We propose ProSeek-Bench, a benchmark for online need commitment that jointly evaluates implicit-need recognition, evidence acquisition, and intervention timing in proactive mobil... |
+| 2026 | 32.3 | benchmark | [Same Website, Different Implementations: Rethinking Robustness of Web Agents](https://arxiv.org/abs/2612.43324v1) | Web agents are increasingly capable of completing web tasks, but the diversity of real-world websites remains a major challenge to reliable deployment beyond controlled environmen... |
 | 2026 | 32.2 | method | [GUI-WEdit and GUI-SkillEvo: Gradient-Free Adaptation of Small GUI Agents](https://arxiv.org/abs/2611.32332v1) | Small graphical user interface (GUI) agents can execute desktop workflows, but repeated local errors and fragile procedural decisions limit their reliability. We present GUI-WEdit... |
 | 2026 | 32.2 | method, system | [UI-Venus-2 Technical Report](https://arxiv.org/abs/2609.00028) | Multimodal GUI agents have emerged as a promising paradigm for digital task automation, yet transitioning from benchmark-oriented models to dependable real-world applications rema... |
 | 2026 | 31.8 | method | [AdvSim2Real : Training Web Agents Against Adaptive Prompt Injection in a Web World Model](https://arxiv.org/abs/2610.08773) | AdvSim2Real co-evolves tasks, an injection adversary, and an agent in a web world model, improving web agent robustness against adaptive prompt injection and transferring to real... |
@@ -402,4 +403,4 @@ A curated hub for GUI agent papers, benchmarks, datasets, projects, and computer
 
 ---
 
-Total papers: **389**.
+Total papers: **390**.
