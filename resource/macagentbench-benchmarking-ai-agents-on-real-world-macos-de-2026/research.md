@@ -1,15 +1,15 @@
 # MacAgentBench: Benchmarking AI Agents on Real-World macOS Desktop
 
 - Status: planned
-- Generated at: 2026-12-31T04:49:35Z
-- Read-first score: 79.4
+- Generated at: 2027-01-01T05:01:58Z
+- Read-first score: 78.3
 - Paper: https://arxiv.org/abs/2606.22557v1
 - Code: https://github.com/JetAstra/MacAgentBench.
 
 ## Score Signals
 
-- recency: 100.0 - Uses a gentle age decay so recent papers surface without erasing older foundations.
 - methodology_quality: 90 - Screens visible abstract and analysis fields for experiment, dataset, baseline, metric, and limitation evidence.
+- recency: 86.7 - Uses a gentle age decay so recent papers surface without erasing older foundations.
 - reproducibility: 85 - Screens links and visible text for paper, code, dataset, artifact, and repository signals.
 - topical_relevance: 65.5 - Uses existing LLM keyword relevance scores normalized to 0-100.
 - citation_impact: 0.0 - No OpenAlex identifier was available for this paper.

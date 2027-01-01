@@ -1,14 +1,14 @@
 # GUICrafter: Weakly-Supervised GUI Agent Leveraging Massive Unannotated Screenshots
 
 - Status: planned
-- Generated at: 2026-12-31T04:49:35Z
-- Read-first score: 71.6
+- Generated at: 2027-01-01T05:01:58Z
+- Read-first score: 70.5
 - Paper: https://arxiv.org/abs/2606.29705v1
 - Code: https://github.com/fansunqi/GUICrafter.
 
 ## Score Signals
 
-- recency: 100.0 - Uses a gentle age decay so recent papers surface without erasing older foundations.
+- recency: 86.7 - Uses a gentle age decay so recent papers surface without erasing older foundations.
 - reproducibility: 81 - Screens links and visible text for paper, code, dataset, artifact, and repository signals.
 - topical_relevance: 67.3 - Uses existing LLM keyword relevance scores normalized to 0-100.
 - methodology_quality: 60 - Screens visible abstract and analysis fields for experiment, dataset, baseline, metric, and limitation evidence.

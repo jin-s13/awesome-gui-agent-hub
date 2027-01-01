@@ -1,14 +1,14 @@
 # SCALECUA: Scaling Computer Use Agents with Verifiable Task Synthesis and Efficient Online RL
 
 - Status: planned
-- Generated at: 2026-12-31T04:49:35Z
-- Read-first score: 73.0
+- Generated at: 2027-01-01T05:01:58Z
+- Read-first score: 71.9
 - Paper: https://arxiv.org/abs/2607.11185v1
 - Code: https://github.com/THUDM/SCALE-CUA.
 
 ## Score Signals
 
-- recency: 100.0 - Uses a gentle age decay so recent papers surface without erasing older foundations.
+- recency: 86.7 - Uses a gentle age decay so recent papers surface without erasing older foundations.
 - reproducibility: 85 - Screens links and visible text for paper, code, dataset, artifact, and repository signals.
 - topical_relevance: 68.2 - Uses existing LLM keyword relevance scores normalized to 0-100.
 - methodology_quality: 60 - Screens visible abstract and analysis fields for experiment, dataset, baseline, metric, and limitation evidence.

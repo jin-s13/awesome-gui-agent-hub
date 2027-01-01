@@ -1,14 +1,14 @@
 # Benchmarking Living-Screen-Native GUI Agents on Short-Video Platforms
 
 - Status: planned
-- Generated at: 2026-12-31T04:49:35Z
-- Read-first score: 73.7
+- Generated at: 2027-01-01T05:01:58Z
+- Read-first score: 72.6
 - Paper: https://arxiv.org/abs/2606.04701v1
 - Code: https://github.com/BITHLP/LivingScreen.
 
 ## Score Signals
 
-- recency: 100.0 - Uses a gentle age decay so recent papers surface without erasing older foundations.
+- recency: 86.7 - Uses a gentle age decay so recent papers surface without erasing older foundations.
 - reproducibility: 81 - Screens links and visible text for paper, code, dataset, artifact, and repository signals.
 - methodology_quality: 70 - Screens visible abstract and analysis fields for experiment, dataset, baseline, metric, and limitation evidence.
 - topical_relevance: 66.4 - Uses existing LLM keyword relevance scores normalized to 0-100.
