@@ -1,7 +1,7 @@
 # GUI-HARVEST: Self-Improving GUI Agents through Evidence-Driven Harness Evolution
 
 - Status: planned
-- Generated at: 2027-01-01T05:01:58Z
+- Generated at: 2027-01-02T04:33:23Z
 - Read-first score: 72.5
 - Paper: https://arxiv.org/abs/2610.00948v1
 - Code: https://github.com/GaryYang12345/GUI-HARVEST.
